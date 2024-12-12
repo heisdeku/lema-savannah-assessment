@@ -12,61 +12,13 @@ export function DataTablePagination<TData>({
   const currentPage = table.getState().pagination.pageIndex + 1;
   const pageCount = table.getPageCount();
 
-  // const renderPageButtons = () => {
-  //   const buttons = [];
-  //   const lastThreePages = [pageCount - 2, pageCount - 1, pageCount].filter(
-  //     (p) => p > 0
-  //   );
-  //   const twoBefore = [currentPage - 2, currentPage - 1].filter((p) => p > 0);
-  //   const pagesToShow = new Set([...twoBefore, currentPage, ...lastThreePages]);
-
-  //   let addedEllipsis = false;
-
-  //   for (let i = 1; i <= pageCount; i++) {
-  //     if (pagesToShow.has(i)) {
-  //       if (addedEllipsis) {
-  //         buttons.push(
-  //           <Button
-  //             key={`ellipsis-${i}`}
-  //             variant="ghost"
-  //             className="px-2"
-  //             onClick={() =>
-  //               table.setPageIndex(Math.floor((i + currentPage) / 2) - 1)
-  //             }
-  //           >
-  //             ...
-  //           </Button>
-  //         );
-  //         addedEllipsis = false;
-  //       }
-  //       buttons.push(
-  //         <Button
-  //           key={i}
-  //           variant={currentPage === i ? "default" : "ghost"}
-  //           size="icon"
-  //           className={`h-8 w-8 ${
-  //             currentPage === i ? "bg-primary text-primary-foreground" : ""
-  //           }`}
-  //           onClick={() => table.setPageIndex(i - 1)}
-  //         >
-  //           {i}
-  //         </Button>
-  //       );
-  //     } else if (!addedEllipsis) {
-  //       addedEllipsis = true;
-  //     }
-  //   }
-
-  //   return buttons;
-  // };
-
   const renderPageButton = (pageNumber: number) => (
     <Button
       key={pageNumber}
       variant={currentPage === pageNumber ? "default" : "ghost"}
       size="icon"
       className={`h-8 w-8 ${
-        currentPage === pageNumber ? "bg-primary text-primary-foreground" : ""
+        currentPage === pageNumber ? "bg-[#F9F5FF] text-[#7F56D9]" : ""
       }`}
       onClick={() => table.setPageIndex(pageNumber - 1)}
     >

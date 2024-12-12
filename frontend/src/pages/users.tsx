@@ -75,6 +75,8 @@ export const UsersPage = () => {
     navigate(`/users/${userId}/posts`);
   };
 
+  const isDataFetching = isUserCountLoading && isUsersLoading;
+
   return (
     <div className="space-y-6">
       <h1 className="text-6xl font-semibold -tracking-[1%]">Users</h1>
@@ -99,15 +101,14 @@ export const UsersPage = () => {
           ))}
         </TableHeader>
         <TableBody className="py-20 text-body-2 text-neutral-900">
-          {isUsersLoading && isUserCountLoading ? (
+          {isDataFetching ? (
             <TableRow>
               <TableCell colSpan={columns.length} className="text-center">
                 <Loader />
               </TableCell>
             </TableRow>
           ) : null}
-          {!isUserCountLoading &&
-            !isUsersLoading &&
+          {!isDataFetching &&
             table.getRowModel().rows?.length > 0 &&
             table.getRowModel().rows.map((row) => (
               <TableRow
@@ -124,8 +125,7 @@ export const UsersPage = () => {
             ))}
         </TableBody>
       </Table>
-
-      <DataTablePagination table={table} />
+      {!isDataFetching && <DataTablePagination table={table} />}
     </div>
   );
 };
