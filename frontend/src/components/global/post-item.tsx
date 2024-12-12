@@ -9,7 +9,7 @@ interface PostCardProps {
 }
 
 export const PostItem = ({ post }: PostCardProps) => {
-  const mutation = useDeletePostMutaion({});
+  const mutation = useDeletePostMutaion(post?.userId);
 
   const handleDeletePost = async () => {
     mutation.mutate(post);
