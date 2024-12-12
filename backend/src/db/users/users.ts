@@ -67,3 +67,34 @@ export const getUsersCount = async () =>
       resolve(results.count);
     });
   });
+
+export const getUserById = async (id: string): Promise<User | null> => {
+  return new Promise((resolve, reject) => {
+    connection.get(
+      "SELECT * FROM users WHERE id = ?",
+      [id],
+      (error: DatabaseError | null, user: User | undefined) => {
+        if (error) {
+          console.error("Database query error:", {
+            message: error.message,
+            code: error.code,
+            stack: error.stack,
+          });
+          reject(new Error("Failed to retrieve user. Please try again later."));
+          return;
+        }
+
+        if (user) {
+          resolve({
+            ...user,
+            address: user.address
+              ? JSON.parse(user.address as unknown as string)
+              : null,
+          });
+        } else {
+          resolve(null);
+        }
+      }
+    );
+  });
+};

@@ -1,5 +1,5 @@
 import { Request, Response, Router } from "express";
-import { getUsers, getUsersCount } from "../db/users/users";
+import { getUserById, getUsers, getUsersCount } from "../db/users/users";
 import { User } from "../db/users/types";
 
 const router = Router();
@@ -19,6 +19,27 @@ router.get("/", async (req: Request, res: Response) => {
 router.get("/count", async (req: Request, res: Response) => {
   const count = await getUsersCount();
   res.send({ count });
+});
+
+router.get("/:userId", async (req: Request, res: Response) => {
+  const userId = req.params.userId;
+
+  if (!userId) {
+    res.status(400).send({ error: "userId is required" });
+    return;
+  }
+
+  try {
+    const user = await getUserById(userId);
+    if (!user) {
+      res.status(400).send({ error: "User not found" });
+      return;
+    }
+    res.send(user);
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    res.status(500).send({ message: "Internal server error" });
+  }
 });
 
 export default router;
