@@ -14,4 +14,4 @@ export const insertPostTemplate = `
   VALUES (?, ?, ?, ?)
 `;
 
-export const getPostTemplate = `SELECT * FROM posts WHERE id = ? AND userId = ?`;
+export const getPostTemplate = `SELECT * FROM posts WHERE id = ? AND user_id = ?`;

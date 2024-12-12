@@ -21,6 +21,6 @@ export const fetchUserPosts = async (
 };
 
 export const deleteUserPost = async (postId: string): Promise<any> => {
-  const response = await request.delete<any>(`/posts?postId=${postId}`, {});
+  const response = await request.delete<any>(`/posts/${postId}`, {});
   return response?.data;
 };

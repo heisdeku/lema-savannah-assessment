@@ -1,5 +1,10 @@
 import { Request, Response, Router } from "express";
-import { createPost, deletePost, getPosts } from "../db/posts/posts";
+import {
+  createPost,
+  deletePost,
+  getPostById,
+  getPosts,
+} from "../db/posts/posts";
 
 const router = Router();
 
@@ -15,15 +20,15 @@ router.get("/", async (req: Request, res: Response) => {
 
 router.delete("/:postId", async (req: Request, res: Response) => {
   const postId = req.params.postId;
-  const userId = req.query.userId?.toString();
+  const post = await getPostById(postId);
 
-  if (!userId) {
-    res.status(400).send({ error: "userId is required" });
+  if (!post) {
+    res.status(400).send({ error: "Post can't be found" });
     return;
   }
 
   try {
-    const deletedPost = await deletePost(postId, userId);
+    const deletedPost = await deletePost(postId, post?.user_id);
 
     res.status(200).send({
       message: "Post deleted successfully",

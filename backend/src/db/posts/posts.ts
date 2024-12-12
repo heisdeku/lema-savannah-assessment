@@ -7,6 +7,10 @@ import {
 } from "./query-templates";
 import { IPost } from "./types";
 
+interface DatabaseError extends Error {
+  code?: string;
+}
+
 export const getPosts = (userId: string): Promise<IPost[]> =>
   new Promise((resolve, reject) => {
     connection.all(selectPostsTemplate, [userId], (error, results) => {
@@ -75,3 +79,29 @@ export const deletePost = (postId: string, userId: string) =>
       });
     });
   });
+
+export const getPostById = async (id: string): Promise<IPost | null> => {
+  return new Promise((resolve, reject) => {
+    connection.get(
+      "SELECT * FROM posts WHERE id = ?",
+      [id],
+      (error: DatabaseError | null, post: IPost | undefined) => {
+        if (error) {
+          console.error("Database query error:", {
+            message: error.message,
+            code: error.code,
+            stack: error.stack,
+          });
+          reject(new Error("Failed to retrieve user. Please try again later."));
+          return;
+        }
+
+        if (post) {
+          resolve(post);
+        } else {
+          resolve(null);
+        }
+      }
+    );
+  });
+};
