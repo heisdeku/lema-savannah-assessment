@@ -52,7 +52,6 @@ export const UsersPage = () => {
   const page = Number(searchParams.get("page")) || 1;
 
   const { data } = useUserCountQuery();
-
   const { data: users } = useUsersQuery(
     {
       limit: pageLimit,

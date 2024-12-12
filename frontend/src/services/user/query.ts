@@ -24,15 +24,12 @@ export const useUserQuery = (
   userId: string,
   options?: UseQueryOptions<IBaseUser>
 ) => {
-  const { data, ...rest } = useQuery({
+  return useQuery({
     queryKey: userKeys.detail(userId),
     queryFn: () => fetchUser({ userId }),
-    enabled: false,
     ...options,
     staleTime: 5 * 60 * 1000,
   });
-
-  return { ...rest, data };
 };
 
 export const useUserCountQuery = (options?: UseQueryOptions<any>) => {
