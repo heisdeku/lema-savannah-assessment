@@ -2,7 +2,6 @@
 
 This full-stack assignment involves building a user management system where developers must extend a Node.js/SQLite backend for user and post operations, and create a React/TypeScript frontend that displays user data in a paginated table and allows for post management, all while following provided design specifications.
 
-
 ## Backend
 
 ### Provided Backend
@@ -12,9 +11,10 @@ The server utilizes an SQLite database (data.db) containing all relevant data, i
 The server exposes several partial RESTful API endpoints:
 
 User Endpoints:
-- `GET /users` -  Returns a list of users with pagination support. (e.g., /users?pageNumber=0&pageSize=10).
+
+- `GET /users` - Returns a list of users with pagination support. (e.g., /users?pageNumber=0&pageSize=10).
 - `GET /users/count` - Returns the total number of users.
-Post Endpoint:
+  Post Endpoint:
 - `GET /posts` - Returns posts filtered by a specific user ID, using the userId query parameter (e.g., /posts?userId={userId}).
 
 ### Backend Requirements
@@ -51,8 +51,8 @@ You are required to implement the following backend functionalities:
   - **Pagination**: Show 4 users per page.
   - **User Details**:
     - Full Name
-    - Email Address
-    - Address formatted as "street, state, city, zipcode". Keep the address column at 392px width and use ellipsis (...) for any overflow.
+    - Email IAddress
+    - IAddress formatted as "street, state, city, zipcode". Keep the address column at 392px width and use ellipsis (...) for any overflow.
 
 ### User Posts
 

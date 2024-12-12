@@ -1,0 +1,40 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { IPost } from "@/entities/interface";
+import { useDeletePostMutaion } from "@/services/post/mutation";
+import { Trash2Icon } from "lucide-react";
+
+interface PostCardProps {
+  post: IPost;
+}
+
+export const PostItem = ({ post }: PostCardProps) => {
+  const mutation = useDeletePostMutaion({});
+
+  const handleDeletePost = async () => {
+    mutation.mutate(post);
+  };
+
+  return (
+    <Card className="relative flex flex-col h-[293px] border border-[#D5D7DA] shadow-md overflow-hidden rounded-[8px] text-[#535862]">
+      <CardHeader className="flex-row justify-between gap-4">
+        <CardTitle className=" text-lg font-medium leading-5">
+          {post?.title}
+        </CardTitle>
+        <Button
+          className="absolute right-3 top-3 text-red-400 hover:text-red-600 p-0 m-0 size-1"
+          onClick={handleDeletePost}
+          size="icon"
+          variant="ghost"
+        >
+          <Trash2Icon />
+        </Button>
+      </CardHeader>
+      <CardContent className="flex-grow overflow-hidden">
+        <p className="text-sm leading-5 overflow-hidden text-ellipsis whitespace-break-spaces h-full">
+          {post?.body}
+        </p>
+      </CardContent>
+    </Card>
+  );
+};

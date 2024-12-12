@@ -1,0 +1,17 @@
+export const selectPostsTemplate = `
+  SELECT * FROM posts 
+  WHERE user_id = ? 
+  ORDER BY created_at DESC
+`;
+
+export const deletePostTemplate = `
+  DELETE FROM posts 
+  WHERE id = ? AND user_id = ?
+`;
+
+export const insertPostTemplate = `
+  INSERT INTO posts (title, body, user_id, created_at)
+  VALUES (?, ?, ?, ?)
+`;
+
+export const getPostTemplate = `SELECT * FROM posts WHERE id = ? AND userId = ?`;
