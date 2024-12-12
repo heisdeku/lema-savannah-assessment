@@ -1,6 +1,6 @@
 import { Loader } from "@/components/global/loader";
-import { NewPostModal } from "@/components/global/new-post-modal";
-import { PostItem } from "@/components/global/post-item";
+import { NewPostModal } from "@/components/post/new-post-modal";
+import { PostItem } from "@/components/post/post-item";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { usePostsQuery } from "@/services/post/query";

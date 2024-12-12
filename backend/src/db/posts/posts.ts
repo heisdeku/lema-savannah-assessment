@@ -6,6 +6,7 @@ import {
   selectPostsTemplate,
 } from "./query-templates";
 import { IPost } from "./types";
+import uuid4, * as uuid from "uuid4";
 
 interface DatabaseError extends Error {
   code?: string;
@@ -24,18 +25,19 @@ export const getPosts = (userId: string): Promise<IPost[]> =>
 export const createPost = ({
   title,
   body,
-  userId,
+  user_id,
 }: {
   title: string;
   body: string;
-  userId: string;
+  user_id: string;
 }): Promise<IPost> =>
   new Promise((resolve, reject) => {
+    const id = uuid4();
     const createdAt = new Date().toISOString();
 
     connection.run(
       insertPostTemplate,
-      [title, body, userId, createdAt],
+      [id, user_id, title, body, createdAt],
       function (insertError) {
         if (insertError) {
           reject(insertError);
@@ -44,7 +46,7 @@ export const createPost = ({
 
         connection.get(
           "SELECT * FROM posts WHERE id = ?",
-          [this.lastID],
+          [id],
           (selectError, newPost) => {
             if (selectError) {
               reject(selectError);

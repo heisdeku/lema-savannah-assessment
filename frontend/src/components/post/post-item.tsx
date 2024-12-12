@@ -1,18 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { IPost } from "@/entities/interface";
-import { useDeletePostMutaion } from "@/services/post/mutation";
+import { useDeletePost } from "@/services/post/mutation";
 import { Trash2Icon } from "lucide-react";
+import { toast } from "sonner";
 
 interface PostCardProps {
   post: IPost;
 }
 
 export const PostItem = ({ post }: PostCardProps) => {
-  const mutation = useDeletePostMutaion(post?.userId);
+  const mutation = useDeletePost(post?.userId);
 
   const handleDeletePost = async () => {
     mutation.mutate(post);
+    toast.success("Post deleted successfully");
   };
 
   return (
@@ -22,7 +24,7 @@ export const PostItem = ({ post }: PostCardProps) => {
           {post?.title}
         </CardTitle>
         <Button
-          className="absolute right-3 top-3 text-red-400 hover:text-red-600 p-0 m-0 size-1"
+          className="absolute right-3 top-3 text-red-400 hover:text-red-600 p-0 m-0 size-1 z-10"
           onClick={handleDeletePost}
           size="icon"
           variant="ghost"

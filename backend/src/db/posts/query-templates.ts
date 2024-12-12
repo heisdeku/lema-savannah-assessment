@@ -10,8 +10,8 @@ export const deletePostTemplate = `
 `;
 
 export const insertPostTemplate = `
-  INSERT INTO posts (title, body, user_id, created_at)
-  VALUES (?, ?, ?, ?)
+  INSERT INTO posts (id, user_id, title, body, created_at)
+  VALUES (?, ?, ?, ?, ?)
 `;
 
 export const getPostTemplate = `SELECT * FROM posts WHERE id = ? AND user_id = ?`;

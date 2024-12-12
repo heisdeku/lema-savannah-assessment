@@ -7,9 +7,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { IPost } from "@/entities/interface";
+import { useCreatePost } from "@/services/post/mutation";
+import { postKeys } from "@/services/post/query";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import { useParams } from "react-router";
+import { toast } from "sonner";
 import { z } from "zod";
+import { Loader } from "../global/loader";
 import { Form, FormField, FormItem, FormLabel } from "../ui/form";
 import { Textarea } from "../ui/textarea";
 
@@ -26,6 +33,23 @@ interface NewPostModalProps {
 }
 
 export function NewPostModal(props: NewPostModalProps) {
+  const { userId } = useParams();
+  const qc = useQueryClient();
+
+  const createPost = useCreatePost(userId as string, {
+    onSuccess: (post) => {
+      qc.refetchQueries({ queryKey: postKeys.list(userId) });
+      qc.setQueryData<IPost[]>(postKeys.list(userId), (prev) => {
+        if (prev) {
+          return [...prev, post];
+        }
+        return [post];
+      });
+      toast.success(`'post:${post?.title}' created successfuly`);
+      props?.onOpenChange(false);
+    },
+  });
+
   const form = useForm<CreatePost>({
     resolver: zodResolver(createPostSchema),
     defaultValues: {
@@ -34,8 +58,9 @@ export function NewPostModal(props: NewPostModalProps) {
     },
   });
 
-  const onSubmit = (values: CreatePost) => {
-    console.log(values);
+  const onSubmit = async (values: CreatePost) => {
+    if (!userId) return;
+    createPost.mutate({ ...values, userId });
   };
 
   return (
@@ -91,12 +116,12 @@ export function NewPostModal(props: NewPostModalProps) {
                 Cancel
               </Button>
               <Button
-                disabled={!form.formState.isValid}
+                disabled={!form.formState.isValid || createPost.isPending}
                 variant={"default"}
                 className="bg-[#334155] text-white"
                 type="submit"
               >
-                Publish
+                {createPost.isPending ? <Loader /> : "Publish"}
               </Button>
             </DialogFooter>
           </form>

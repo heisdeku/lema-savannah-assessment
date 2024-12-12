@@ -18,6 +18,21 @@ router.get("/", async (req: Request, res: Response) => {
   res.send(posts);
 });
 
+router.post("/", async (req: Request, res: Response) => {
+  try {
+    const post = await createPost({
+      title: req.body.title,
+      body: req.body.body,
+      user_id: req.body.userId,
+    });
+
+    res.status(201).send({ ...post });
+  } catch (error) {
+    console.error("Error creating post:", error);
+    res.status(500).send({ error: "Internal server error" });
+  }
+});
+
 router.delete("/:postId", async (req: Request, res: Response) => {
   const postId = req.params.postId;
   const post = await getPostById(postId);
@@ -36,26 +51,6 @@ router.delete("/:postId", async (req: Request, res: Response) => {
     });
   } catch (error) {
     console.error("Error deleting post:", error);
-    res.status(500).send({ error: "Internal server error" });
-  }
-});
-
-router.post("/", async (req: Request, res: Response) => {
-  const { title, body, userId } = req.body;
-
-  try {
-    const newPost = await createPost({
-      title,
-      body,
-      userId,
-    });
-
-    res.status(201).send({
-      message: "Post created successfully",
-      post: newPost,
-    });
-  } catch (error) {
-    console.error("Error creating post:", error);
     res.status(500).send({ error: "Internal server error" });
   }
 });

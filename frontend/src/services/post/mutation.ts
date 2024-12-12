@@ -6,10 +6,22 @@ import {
   UseMutationOptions,
   useQueryClient,
 } from "@tanstack/react-query";
-import { deleteUserPost } from "./api";
+import { createUserPost, deleteUserPost, TCreateUserPost } from "./api";
 import { postKeys } from "./query";
 
-export const useDeletePostMutaion = (
+export const useCreatePost = (
+  userId: string,
+  options?: UseMutationOptions<IPost, ApiResponse<null>, TCreateUserPost>
+) => {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data) => createUserPost(data),
+    ...buildOptions(qc, postKeys.list(userId), options),
+  });
+};
+
+export const useDeletePost = (
   userId: string,
   options?: UseMutationOptions<Partial<IPost>, ApiResponse<null>, IPost>
 ) => {
