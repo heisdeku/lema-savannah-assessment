@@ -8,7 +8,7 @@ import { UsersPage } from "./pages/users";
 function App() {
   const [queryClient] = useState(() => qc);
   return (
-    <div className="w-[856px] mx-auto p-10 font-sans">
+    <div className="w-[856px] mx-auto p-10 mt-32 font-sans">
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <Routes>

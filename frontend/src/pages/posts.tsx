@@ -1,3 +1,4 @@
+import { Loader } from "@/components/global/loader";
 import { NewPostModal } from "@/components/global/new-post-modal";
 import { PostItem } from "@/components/global/post-item";
 import { Button } from "@/components/ui/button";
@@ -14,19 +15,39 @@ export const PostsPage = () => {
 
   const [isModalOpen, setModalOpen] = useState(false);
 
-  const { data: userPosts } = usePostsQuery(userId as string);
-  const { data: userData } = useUserQuery(userId as string);
+  const { data: userPosts, isLoading: isPostsLoading } = usePostsQuery(
+    userId as string
+  );
+  const { data: userData, isLoading: isUserDataLading } = useUserQuery(
+    userId as string
+  );
+
+  if (isUserDataLading && isPostsLoading) {
+    return (
+      <div className="w-full h-full flex mt-24 justify-center items-center">
+        <Loader />
+      </div>
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-3 items-start">
-      <Button onClick={() => navigate("/")} variant="ghost" size="sm">
-        <ArrowLeft /> Back to Users
-      </Button>
-      <h2 className="text-3xl font-medium">{userData?.name}</h2>
-      <p className="text-sm mb-4 flex items-center gap-2">
-        {userData?.email} <span className="text-2xl">•</span>{" "}
-        {userPosts?.length ?? 0} Post{userPosts?.length !== 1 ? "s" : ""}
-      </p>
+    <div className="space-y-6">
+      <div className="space-y-4">
+        <Button
+          onClick={() => navigate("/")}
+          variant="ghost"
+          className="p-0"
+          size="sm"
+        >
+          <ArrowLeft />
+          Back to Users
+        </Button>
+        <h2 className="text-3xl font-medium">{userData?.name}</h2>
+        <p className="text-sm flex items-center gap-2">
+          {userData?.email} <span className="text-2xl">•</span>{" "}
+          {userPosts?.length ?? 0} Post{userPosts?.length !== 1 ? "s" : ""}
+        </p>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 overflow-y-auto">
         <Card
