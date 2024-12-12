@@ -59,9 +59,9 @@ export type PaginationQueryParams = {
 
 export type Paginated<T> = {
   data: T[];
-  links: Record<string, string>;
   meta: {
-    path: string;
-    per_page: string;
+    pageNumber: number;
+    pageSize: number;
+    total: number;
   };
 };

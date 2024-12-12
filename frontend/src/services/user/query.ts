@@ -1,4 +1,9 @@
-import { IBaseUser, IUser, TSearchParams } from "@/entities/interface";
+import {
+  IBaseUser,
+  IUser,
+  Paginated,
+  TSearchParams,
+} from "@/entities/interface";
 import { queryKeysFactory } from "@/lib/query-client";
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { fetchUser, fetchUsers, getUserCount } from "./api";
@@ -8,7 +13,7 @@ export const userCountKeys = queryKeysFactory("LEMA_USERS_COUNT");
 
 export const useUsersQuery = (
   query: TSearchParams,
-  options?: Partial<UseQueryOptions<IUser[]>>
+  options?: Partial<UseQueryOptions<Paginated<IUser>>>
 ) => {
   const { data, ...rest } = useQuery({
     queryKey: userKeys.list(query?.page),
@@ -17,7 +22,7 @@ export const useUsersQuery = (
     staleTime: 0,
   });
 
-  return { ...rest, data: data ?? [] };
+  return { ...rest, data: data?.data, meta: data?.meta ?? [] };
 };
 
 export const useUserQuery = (

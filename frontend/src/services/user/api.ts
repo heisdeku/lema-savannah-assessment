@@ -1,13 +1,19 @@
-import { IBaseUser, IUser, TSearchParams } from "@/entities/interface";
+import {
+  IBaseUser,
+  IUser,
+  Paginated,
+  TSearchParams,
+} from "@/entities/interface";
 import { request } from "@/lib/request";
 import * as z from "zod";
 
 export const fetchUsers = async (
   searchParams: TSearchParams
-): Promise<IUser[]> => {
-  const response = await request.get<IUser[]>(
+): Promise<Paginated<IUser>> => {
+  const response = await request.get<Paginated<IUser>>(
     `/users?page=${searchParams?.page}&limit=${searchParams?.limit}`
   );
+  console.log(response.data);
 
   return response.data;
 };

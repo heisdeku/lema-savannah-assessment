@@ -45,13 +45,16 @@ export const getUsers = async (
         }
 
         resolve(
-          results.map((user) => ({
-            ...user,
-            // Optional chaining and null coalescing for address
-            address: user.address
+          results.map((user) => {
+            const address = user.address
               ? JSON.parse(user.address as unknown as string)
-              : null,
-          }))
+              : null;
+
+            return {
+              ...user,
+              address,
+            };
+          })
         );
       }
     );
