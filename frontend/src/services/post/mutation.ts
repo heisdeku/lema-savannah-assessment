@@ -17,6 +17,7 @@ export const useDeletePostMutaion = (
 
   return useMutation({
     mutationFn: (data) => deleteUserPost(data?.id),
+    //@ts-ignore
     onMutate: async (post) => {
       await qc.cancelQueries({ queryKey: postKeys.list(userId) });
       const prevPosts = qc.getQueryData<IPost[]>(postKeys.list(userId)) ?? [];
@@ -28,6 +29,7 @@ export const useDeletePostMutaion = (
       return { prevPosts };
     },
     onError: (err, post, context) => {
+      console.log(err, post);
       if (context?.prevPosts) {
         qc.setQueryData(postKeys.list(userId), context.prevPosts);
       }
