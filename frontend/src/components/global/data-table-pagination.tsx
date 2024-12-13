@@ -39,7 +39,7 @@ export function DataTablePagination<TData>({
 
   const renderPageButtons = () => {
     const buttons = [];
-    const visiblePages = 7;
+    const visiblePages = 6;
 
     if (pageCount <= visiblePages) {
       for (let i = 1; i <= pageCount; i++) {
