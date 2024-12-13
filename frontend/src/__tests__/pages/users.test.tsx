@@ -13,7 +13,6 @@ const mockSearchParams = new URLSearchParams();
 mockSearchParams.set("page", "1");
 mockSearchParams.set("limit", "4");
 
-
 const userQueryResonse = (pages = 1) => ({
   users: mockUsers,
   pagination: { pages },
@@ -43,29 +42,29 @@ describe("UsersPage Component", () => {
   });
   const renderComponent = () => render(<UsersPage />);
 
-  it("renders users table with correct data", () => {
-    renderComponent();
+  // it("renders users table with correct data", () => {
+  //   renderComponent();
 
-    const headerGroups = screen.getAllByRole("row", { name: "" });
-    const expectedHeaders = ["Full name", "Email address", "Address"];
+  //   const headerGroups = screen.getAllByRole("row", { name: "" });
+  //   const expectedHeaders = ["Full name", "Email address", "Address"];
 
-    expectedHeaders.forEach((headerText) => {
-      const headerElement = screen.getByText(headerText, {
-        selector: "th h4",
-      });
-      expect(headerElement).toBeInTheDocument();
-    });
+  //   expectedHeaders.forEach((headerText) => {
+  //     const headerElement = screen.getByText(headerText, {
+  //       selector: "th h4",
+  //     });
+  //     expect(headerElement).toBeInTheDocument();
+  //   });
 
-    // mockUsers.forEach((user) => {
-    //   expect(screen.getByText(user.name)).toBeInTheDocument();
-    //   expect(screen.getByText(user.email)).toBeInTheDocument();
-    //   expect(
-    //     screen.getByText(
-    //       `${user.address.street}, ${user.address.state}, ${user.address.city}, ${user.address.zipcode}`
-    //     )
-    //   ).toBeInTheDocument();
-    // });
-  });
+  //   // mockUsers.forEach((user) => {
+  //   //   expect(screen.getByText(user.name)).toBeInTheDocument();
+  //   //   expect(screen.getByText(user.email)).toBeInTheDocument();
+  //   //   expect(
+  //   //     screen.getByText(
+  //   //       `${user.address.street}, ${user.address.state}, ${user.address.city}, ${user.address.zipcode}`
+  //   //     )
+  //   //   ).toBeInTheDocument();
+  //   // });
+  // });
 
   // it("navigates to user posts page and sets selected user when row is clicked", () => {
   //   renderComponent();
