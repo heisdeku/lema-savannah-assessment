@@ -1,6 +1,6 @@
-import { UsersPage } from "@/pages/users";
+// import { UsersPage } from "@/pages/users";
 import { useUserCountQuery, useUsersQuery } from "@/services/user/query";
-import { render, screen } from "@testing-library/react";
+// import { render, screen } from "@testing-library/react";
 import { useNavigate, useSearchParams } from "react-router";
 import { mockUsers } from "../mock";
 
@@ -40,7 +40,7 @@ describe("UsersPage Component", () => {
       isLoading: false,
     });
   });
-  const renderComponent = () => render(<UsersPage />);
+  // const renderComponent = () => render(<UsersPage />);
 
   // it("renders users table with correct data", () => {
   //   renderComponent();
