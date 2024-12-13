@@ -24,7 +24,7 @@ export const PostsPage = () => {
 
   if (isUserDataLading && isPostsLoading) {
     return (
-      <div className="w-full h-full flex mt-24 justify-center items-center">
+      <div className="w-full h-full flex mt-24 justify-center items-center data-loading">
         <Loader />
       </div>
     );

@@ -42,6 +42,7 @@ function getColumns(): ColumnDef<IUser>[] {
       },
       enableSorting: false,
       enableHiding: true,
+      size: 392,
     },
   ];
 }

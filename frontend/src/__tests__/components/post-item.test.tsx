@@ -1,17 +1,13 @@
-import { PostItem } from "@/components/global/post-item";
-import {
-  render,
-  screen,
-  // fireEvent
-} from "@testing-library/react";
+import { PostItem } from "@/components/post/post-item";
+import { useDeletePost } from "@/services/post/mutation";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { mockPost } from "../mock";
+
+const deletePostMock = jest.fn();
+(useDeletePost as jest.Mock).mockReturnValue({ mutate: deletePostMock });
 
 describe("PostCard Component", () => {
-  const mockProps = {
-    title: "Test Title",
-    body: "Test Content",
-    id: "1",
-    userId: "1",
-  };
+  const mockProps = mockPost
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -24,32 +20,19 @@ describe("PostCard Component", () => {
     expect(screen.getByText("Test Content")).toBeInTheDocument();
   });
 
-  it("calls onDeleteClick with correct id when delete button is clicked", () => {
-    // render(<PostItem {...mockProps} />);
-    // const deleteButton = screen.getByRole("button");
-    // fireEvent.click(deleteButton);
-    // expect(mockProps.onDeleteClick).toHaveBeenCalledWith("1");
-    // expect(mockProps.onDeleteClick).toHaveBeenCalledTimes(1);
-  });
-
   it("applies correct classes for styling", () => {
     const { container } = render(<PostItem post={mockProps} />);
 
     const card = container.querySelector(".bg-card");
     expect(card).toHaveClass(
+      "flex",
       "h-[293px]",
-      "mb-7",
-      "drop-shadow",
-      "overflow-y-clip"
+      "shadow-md",
+      "overflow-hidden"
     );
 
     const title = screen.getByText("Test Title");
-    expect(title).toHaveClass(
-      "tracking-tight",
-      "flex-1",
-      "text-lg",
-      "font-medium"
-    );
+    expect(title).toHaveClass("text-lg", "font-medium", "leading-5");
   });
 
   it("truncates long content with line-clamp", () => {
@@ -59,5 +42,14 @@ describe("PostCard Component", () => {
 
     const content = screen.getByText(/This is a very long content/);
     expect(content).toHaveClass("text-ellipsis");
+  });
+
+  it("calls useDeletePost mutation when delete button icon is clicked", () => {
+    render(<PostItem post={mockProps} />);
+
+    const deleteButton = screen.getByRole("button");
+    fireEvent.click(deleteButton);
+    expect(deletePostMock).toHaveBeenCalledWith(mockProps);
+    expect(deletePostMock).toHaveBeenCalledTimes(1);
   });
 });

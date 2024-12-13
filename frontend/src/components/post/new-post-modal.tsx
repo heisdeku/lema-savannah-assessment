@@ -8,10 +8,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { IPost } from "@/entities/interface";
+import { qc } from "@/lib/query-client";
 import { useCreatePost } from "@/services/post/mutation";
 import { postKeys } from "@/services/post/query";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router";
 import { toast } from "sonner";
@@ -34,7 +34,6 @@ interface NewPostModalProps {
 
 export function NewPostModal(props: NewPostModalProps) {
   const { userId } = useParams();
-  const qc = useQueryClient();
 
   const createPost = useCreatePost(userId as string, {
     onSuccess: (post) => {

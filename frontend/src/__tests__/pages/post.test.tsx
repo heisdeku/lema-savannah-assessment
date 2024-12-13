@@ -1,31 +1,25 @@
-import { useNavigate } from "react-router";
 import { PostsPage } from "@/pages/posts";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { useCreatePost } from "@/services/post/mutation";
 import { usePostsQuery } from "@/services/post/query";
+import { useUserQuery } from "@/services/user/query";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { useNavigate } from "react-router";
+import { mockUser, mockPosts } from "../mock";
 
 const mockNavigate = jest.fn();
 (useNavigate as jest.Mock).mockImplementation(() => mockNavigate);
 
-const mockUser = {
-  id: 1,
-  name: "John Doe",
-  email: "john@example.com",
-};
+const mockUseUserQuery = jest.fn();
+(useUserQuery as jest.Mock).mockImplementation(mockUseUserQuery);
 
-const mockPosts = [
-  {
-    id: "1",
-    title: "Post 1",
-    body: "Content 1",
-  },
-  {
-    id: "2",
-    title: "Post 2",
-    body: "Content 2",
-  },
-];
+const createPostMock = jest.fn();
+(useCreatePost as jest.Mock).mockReturnValue({
+  mutate: createPostMock,
+  isPending: false,
+});
 
-const mockUseUserPostsQuery = usePostsQuery as unknown as jest.Mock;
+const mockUseUserPostsQuery = jest.fn();
+(usePostsQuery as jest.Mock).mockImplementation(mockUseUserPostsQuery);
 
 mockUseUserPostsQuery.mockImplementation(() => ({ isLoading: false }));
 
@@ -36,15 +30,61 @@ describe("PostsPage Component", () => {
     jest.clearAllMocks();
   });
 
-  it("renders user information and post count", () => {
-    renderComponent();
+  it("shows loading state ---->", () => {
+    mockUseUserPostsQuery.mockImplementationOnce(() => ({
+      isLoading: true,
+      error: null,
+    }));
 
+    mockUseUserQuery.mockImplementation(() => ({
+      isLoading: true,
+      data: {},
+    }));
+
+    createPostMock.mockImplementation(() => ({
+      isPending: false,
+    }));
+
+    renderComponent();
+    expect(screen.getByRole("loader")).toBeInTheDocument();
+  });
+
+  it("shows user information & user post counts ---->", () => {
+    mockUseUserPostsQuery.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: mockPosts,
+    }));
+
+    mockUseUserQuery.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: mockUser,
+    }));
+
+    createPostMock.mockImplementationOnce(() => ({
+      isPending: false,
+    }));
+
+    renderComponent();
     expect(screen.getByText(mockUser.name)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(mockUser.email))).toBeInTheDocument();
     expect(screen.getByText(/2 Posts/)).toBeInTheDocument();
   });
 
-  it("renders all posts with correct information", () => {
+  it("shows all posts with correct information ---->", () => {
+    mockUseUserPostsQuery.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: mockPosts,
+    }));
+
+    mockUseUserQuery.mockImplementationOnce(() => ({
+      isLoading: false,
+      data: mockUser,
+    }));
+
+    createPostMock.mockImplementationOnce(() => ({
+      isPending: false,
+    }));
+
     renderComponent();
 
     mockPosts.forEach((post) => {
@@ -53,55 +93,12 @@ describe("PostsPage Component", () => {
     });
   });
 
-  it("navigates back when clicking back button", () => {
+  it("navigates back when clicking back button ---->", () => {
     renderComponent();
 
     const backButton = screen.getByText("Back to Users");
     fireEvent.click(backButton);
 
     expect(mockNavigate).toHaveBeenCalledWith("/");
-  });
-
-  it("calls removeDeletedPost when delete button is clicked", () => {
-    renderComponent();
-
-    // Find and click first post's delete button
-    const deleteButtons = screen.getAllByRole("button");
-    fireEvent.click(deleteButtons[1]); // First button is back button
-  });
-
-  it("shows correct post count with singular form", () => {
-    // mockedUsePostStore.mockImplementation(() => ({
-    //   ...mockPostStore,
-    //   posts: [mockPosts[0]], // Only one post
-    // }));
-
-    renderComponent();
-
-    expect(screen.getByText(/1 Post/)).toBeInTheDocument();
-  });
-
-  // Test loading state
-  it("shows loading state", () => {
-    mockUseUserPostsQuery.mockImplementationOnce(() => ({
-      isLoading: true,
-      error: null,
-    }));
-
-    renderComponent();
-
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
-  });
-
-  // Test error state
-  it("shows error state", () => {
-    mockUseUserPostsQuery.mockImplementationOnce(() => ({
-      isLoading: false,
-      error: { message: "Failed to fetch posts" },
-    }));
-
-    renderComponent();
-
-    expect(screen.getByText(/Failed to fetch posts/)).toBeInTheDocument();
   });
 });

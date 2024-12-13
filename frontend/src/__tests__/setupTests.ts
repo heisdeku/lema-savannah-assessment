@@ -1,13 +1,19 @@
 import "@testing-library/jest-dom";
 
 jest.mock("react-router", () => ({
+  // ...jest.requireActual("react-router"),
   useNavigate: jest.fn(),
   useParams: jest.fn(() => ({ userId: "1" })),
-  useSearchParams: jest.fn(() => [new URLSearchParams(), jest.fn()]),
+  useSearchParams: jest.fn(),
 }));
 
 jest.mock("@/services/post/query", () => ({
   usePostsQuery: jest.fn(),
+}));
+
+jest.mock("@/services/post/mutation", () => ({
+  useCreatePost: jest.fn(),
+  useDeletePost: jest.fn(),
 }));
 
 jest.mock("@/services/user/query", () => ({
