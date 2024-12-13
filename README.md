@@ -1,6 +1,6 @@
 # User and IPost Management Frontend
 
-A FullStack application built with React (Typescript) for managing users and their posts. The application incldues the State management with React Query, Styling with Tailwind CSS & Shadcn
+A FullStack application built with React (Typescript) for managing users and their posts. The application includes the State management with React Query, Styling with Tailwind CSS & Shadcn.
 
 ## 🚀 Features
 
@@ -25,6 +25,7 @@ A FullStack application built with React (Typescript) for managing users and the
   - Radix UI components
   - Lucide React for icons
 - **Build Tool**: Vite
+- **Backend**: Express.js
 
 ## 📦 Prerequisites
 
@@ -32,6 +33,7 @@ Before running this project, make sure you have:
 
 - Node.js (v14 or higher)
 - npm or yarn package manager
+- A database (e.g., MongoDB, PostgreSQL) set up and running
 
 ## 🚀 Getting Started
 
@@ -42,28 +44,53 @@ Before running this project, make sure you have:
    cd project-directory
    ```
 
-2. **Install dependencies**
+2. **Set up the database**
+
+   - Open your database viewer (e.g., MongoDB Compass, pgAdmin).
+   - Create a new database for the application.
+   - Import the initial data if necessary (check the `backend` folder for any seed scripts).
+
+3. **Install dependencies for the backend**
 
    ```bash
+   cd backend
    npm install
    ```
 
-3. **Start the development server**
+4. **Start the backend server**
 
    ```bash
    npm run dev
-   # or
-   yarn dev
    ```
 
-   The application will start running at `http://localhost:3000`
+   The backend server will start running at `http://localhost:3001` (or the port specified in your backend configuration).
+
+5. **Install dependencies for the frontend**
+
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+
+6. **Start the frontend development server**
+
+   ```bash
+   npm run dev
+   ```
+
+   The application will start running at `http://localhost:3000`.
 
 ## 🏗 Available Scripts
 
-- `npm run dev` - Start the development server
-- `npm run build` - Build the application for production
-- `npm run lint` - Run ESLint for code quality
-- `npm run preview` - Preview the production build locally
+- **Backend**:
+
+  - `npm run dev` - Start the backend development server
+
+- **Frontend**:
+  - `npm run dev` - Start the frontend development server
+  - `npm run build` - Build the application for production
+  - `npm run lint` - Run ESLint for code quality
+  - `npm run preview` - Preview the production build locally
 
 ## 📱 Application Structure
 
